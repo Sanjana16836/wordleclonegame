@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WORDSPARK ✨</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HOME SCREEN -->
+
+        <section id="home-screen">
+
+            <header class="main-header">
+
+                <h1>✨ WORDSPARK ✨</h1>
+
+                <p>🧠 Guess the word. Spark your brain! ⚡</p>
+
+                <p>🌈 Think • Guess • Win 🌈</p>
+
+            </header>
+
+            <!-- STATISTICS -->
+
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h2>🎮 <span id="games-played">0</span></h2>
+                    <p>Games Played</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>🔥 <span id="current-streak">0</span></h2>
+                    <p>Current Streak</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2>🏆 <span id="total-points">0</span></h2>
+                    <p>Total Points</p>
+                </div>
+
+            </section>
+
+            <h2 class="section-heading">
+                🎯 Choose Your Mode 🎯
+            </h2>
+
+            <!-- GAME MODES -->
+
+            <div class="mode-container">
+
+                <button class="mode-card" data-mode="daily">
+
+                    <span class="mode-icon">🌞</span>
+
+                    <h3>Daily Challenge</h3>
+
+                    <p>Guess today's secret word. 📅</p>
+
+                </button>
+
+                <button class="mode-card" data-mode="classic">
+
+                    <span class="mode-icon">🎲</span>
+
+                    <h3>Classic Mode</h3>
+
+                    <p>Play with a random word. 🎯</p>
+
+                </button>
+
+                <button class="mode-card" data-mode="timed">
+
+                    <span class="mode-icon">⏱️</span>
+
+                    <h3>Timed Mode</h3>
+
+                    <p>Guess the word in 60 seconds. ⚡</p>
+
+                </button>
+
+                <button class="mode-card" data-mode="hard">
+
+                    <span class="mode-icon">🔥</span>
+
+                    <h3>Hard Mode</h3>
+
+                    <p>Follow every revealed hint. 🧩</p>
+
+                </button>
+
+            </div>
+
+            <footer class="home-footer">
+                <p>💜 Made for word lovers 💜</p>
+                <p>✨ Let your brain shine! ✨</p>
+            </footer>
+
+        </section>
+
+
+        <!-- GAME SCREEN -->
+
+        <section id="game-screen" style="display:none;">
+
+            <header class="game-header">
+
+                <h1 id="mode-title">✨ WORDSPARK ✨</h1>
+
+                <p>🧩 Guess the five-letter word 🧩</p>
+
+            </header>
+
+            <!-- TIMER -->
+
+            <div id="timer-container" style="display:none;">
+
+                ⏳ Time Left:
+                <span id="timer">60</span>s
+
+            </div>
+
+            <!-- GAME BOARD -->
+
+            <div class="game-board" id="game-board"></div>
+
+            <p id="game-message" aria-live="polite">
+
+                💡 Enter your 5-letter guess.
+
+            </p>
+
+            <!-- KEYBOARD -->
+
+            <div id="keyboard"></div>
+
+            <!-- GAME BUTTONS -->
+
+            <div class="game-actions">
+
+                <button id="submit-button" class="action-button">
+
+                    🚀 Submit Guess
+
+                </button>
+
+                <button id="new-game-button"
+                        class="action-button"
+                        style="display:none;">
+
+                    🎉 Play Again
+
+                </button>
+
+                <button id="back-button" class="back-button">
+
+                    🏠 Back to Home
+
+                </button>
+
+            </div>
+
+            <!-- COLOUR GUIDE -->
+
+            <div class="legend">
+
+                <span>
+                    <i class="legend-box correct"></i>
+                    🟩 Correct
+                </span>
+
+                <span>
+                    <i class="legend-box present"></i>
+                    🟨 Wrong position
+                </span>
+
+                <span>
+                    <i class="legend-box absent"></i>
+                    ⬜ Not in word
+                </span>
+
+            </div>
+
+            <footer class="home-footer">
+                <p>🌟 Keep guessing. Keep sparkling! 🌟</p>
+            </footer>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

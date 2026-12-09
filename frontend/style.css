@@ -1,0 +1,473 @@
+
+/* ========================================
+   WORDSPARK - MAIN DESIGN
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #12101f;
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+}
+
+/* ========================================
+   HEADERS
+======================================== */
+
+.main-header,
+.game-header {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.main-header h1,
+.game-header h1 {
+    color: #b98aff;
+    font-size: 38px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+}
+
+.main-header p,
+.game-header p {
+    color: #bdb5d0;
+    margin-top: 8px;
+}
+
+/* ========================================
+   STATISTICS
+======================================== */
+
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: #211d35;
+    padding: 20px 8px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #40345f;
+    transition: transform 0.3s ease;
+}
+
+.stat-card h2 {
+    color: #c49aff;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.stat-card p {
+    color: #c6bfd5;
+    font-size: 12px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   MODE CARDS
+======================================== */
+
+.section-heading {
+    text-align: center;
+    margin: 30px 0 20px;
+}
+
+.mode-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.mode-card {
+    background: #211d35;
+    border: 1px solid #49386c;
+    border-radius: 14px;
+    color: white;
+    padding: 25px 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.mode-card:hover {
+    background: #302449;
+    border-color: #c084fc;
+    transform: translateY(-7px) scale(1.03);
+    box-shadow: 0 0 22px rgba(180, 120, 255, 0.4);
+}
+
+.mode-icon {
+    display: block;
+    font-size: 38px;
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+.mode-card:hover .mode-icon {
+    transform: scale(1.25) rotate(8deg);
+}
+
+.mode-card h3 {
+    margin: 12px 0 8px;
+    color: #c49aff;
+}
+
+.mode-card p {
+    color: #c6bfd5;
+    font-size: 13px;
+}
+
+/* ========================================
+   TIMER
+======================================== */
+
+#timer-container {
+    text-align: center;
+    color: #ffcb70;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+#timer {
+    font-size: 25px;
+}
+
+/* ========================================
+   GAME BOARD
+======================================== */
+
+.game-board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    margin: 25px auto;
+}
+
+.guess-row {
+    display: flex;
+    gap: 7px;
+}
+
+.guess-tile {
+    width: 52px;
+    height: 52px;
+    border: 2px solid #51466b;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.correct {
+    background: #39864b !important;
+    border-color: #39864b !important;
+    color: white;
+}
+
+.present {
+    background: #b28a27 !important;
+    border-color: #b28a27 !important;
+    color: white;
+}
+
+.absent {
+    background: #494453 !important;
+    border-color: #494453 !important;
+    color: white;
+}
+
+/* ========================================
+   GAME MESSAGE
+======================================== */
+
+#game-message {
+    text-align: center;
+    min-height: 25px;
+    margin: 15px 0;
+    color: #d6c5ff;
+    font-weight: bold;
+}
+
+/* ========================================
+   KEYBOARD
+======================================== */
+
+#keyboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin: 20px auto;
+}
+
+.keyboard-row {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.key-button {
+    min-width: 30px;
+    height: 45px;
+    padding: 0 8px;
+    border: none;
+    border-radius: 5px;
+    background: #777185;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.key-button:hover {
+    opacity: 0.8;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.game-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.action-button,
+.back-button {
+    width: 220px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.action-button {
+    background: #9c69df;
+    color: white;
+}
+
+.action-button:hover {
+    background: #b184ed;
+}
+
+.action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.back-button {
+    background: #302a42;
+    color: white;
+    border: 1px solid #51466b;
+}
+
+.action-button:hover,
+.back-button:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 15px rgba(180, 120, 255, 0.4);
+}
+
+/* ========================================
+   COLOUR LEGEND
+======================================== */
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    color: #c6bfd5;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+.legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-box {
+    width: 13px;
+    height: 13px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+/* ========================================
+   VICTORY / RESULT CARD
+======================================== */
+
+.result-card {
+    background: linear-gradient(145deg, #302449, #211d35);
+    border: 2px solid #b98aff;
+    border-radius: 18px;
+    padding: 25px 18px;
+    margin: 25px auto;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(185, 138, 255, 0.25);
+    animation: resultPop 0.5s ease;
+}
+
+.result-card h2 {
+    color: #d4adff;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.result-card p {
+    color: #e4d9f5;
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.result-card .result-word {
+    color: #ffcf75;
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin: 18px 0;
+}
+
+.result-card .result-points {
+    color: #ffe18b;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.result-win {
+    border-color: #9d80ff;
+}
+
+.result-loss {
+    border-color: #8b779f;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.home-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 12px;
+    color: #c9a7ff;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.home-footer p {
+    margin: 7px 0;
+}
+
+/* ========================================
+   PAGE ANIMATIONS
+======================================== */
+
+#home-screen,
+#game-screen {
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes resultPop {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .main-header h1,
+    .game-header h1 {
+        font-size: 30px;
+    }
+
+    .guess-tile {
+        width: 45px;
+        height: 45px;
+        font-size: 21px;
+    }
+
+    .key-button {
+        min-width: 25px;
+        height: 42px;
+        padding: 0 6px;
+        font-size: 12px;
+    }
+
+    .mode-card {
+        padding: 20px 8px;
+    }
+
+    .legend {
+        gap: 9px;
+    }
+
+    .result-card {
+        padding: 20px 12px;
+    }
+
+    .result-card h2 {
+        font-size: 23px;
+    }
+
+}
